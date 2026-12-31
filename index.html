@@ -1,1 +1,216 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Universe ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+ margin: 0;
+ background: radial-gradient(circle at top,#542477,#170d32 65%,#080615);
+ color: white;
+ font-family: Georgia,serif;
+ text-align: center;
+ overflow-x: hidden;
+}
+
+section {
+ padding: 65px 20px;
+ min-height: 70vh;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: center;
+}
+
+h1 {
+ font-size: clamp(38px,10vw,65px);
+ color: #ffd4fa;
+ text-shadow: 0 0 25px #e69bff;
+}
+
+h2 { color: #ffc8ef; }
+
+p {
+ line-height: 1.8;
+ max-width: 550px;
+}
+
+button {
+ background: linear-gradient(45deg,#ed91d8,#a879ed);
+ color: white;
+ border: none;
+ border-radius: 30px;
+ padding: 14px 25px;
+ font-size: 16px;
+ margin: 12px;
+ cursor: pointer;
+}
+
+.glass {
+ background: #ffffff13;
+ border: 1px solid #ffffff30;
+ border-radius: 22px;
+ padding: 25px;
+ width: min(100%,520px);
+ backdrop-filter: blur(10px);
+}
+
+#counter {
+ font-size: 22px;
+ color: #ffd5f5;
+ line-height: 2;
+}
+
+.heart {
+ position: fixed;
+ bottom: -30px;
+ animation: floatUp 8s linear infinite;
+ pointer-events: none;
+ z-index: 0;
+}
+
+@keyframes floatUp {
+ to { transform: translateY(-110vh) rotate(360deg); opacity:0; }
+}
+
+.gallery {
+ display: grid;
+ grid-template-columns: repeat(2,1fr);
+ gap: 12px;
+ width: min(100%,520px);
+}
+
+.photo {
+ background: #ffffff18;
+ border: 1px dashed #f6b8ee;
+ border-radius: 15px;
+ padding: 35px 5px;
+ color: #f8d5ff;
+}
+
+footer { padding: 35px; color: #eac5f7; }
+
+</style>
+</head>
+
+<body>
+
+<section>
+ <p>✨ A little universe made for someone special ✨</p>
+ <h1>Omkar <span style="color:#ff9cdb">❤️</span> Gauri</h1>
+ <h2>Our Little Universe</h2>
+ <p>Every love story is beautiful, but ours is my favourite.</p>
+ <button onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">
+ Open Our Universe 💜
+ </button>
+</section>
+
+<section>
+ <h2>Our Time Together ⏳</h2>
+ <div class="glass">
+  <div id="counter">Counting our moments...</div>
+  <p>Every second with you is precious, Gauri.</p>
+ </div>
+</section>
+
+<section id="story">
+ <h2>Our Little Story 💌</h2>
+ <div class="glass">
+  <p>
+   Gauri, from the moment you came into my life,
+   you became someone incredibly special.
+   Every smile, every conversation and every memory
+   means more to me than words can explain.
+  </p>
+  <p>
+   I don't know what every tomorrow holds,
+   but I know I want to keep making memories with you.
+  </p>
+  <h2>Forever choosing you. ❤️</h2>
+ </div>
+</section>
+
+<section>
+ <h2>Our Memories 📸</h2>
+ <p>Our favourite moments, together.</p>
+ <div class="gallery">
+  <div class="photo">Our smiles ❤️</div>
+  <div class="photo">Our moments 💕</div>
+  <div class="photo">Our adventures ✨</div>
+  <div class="photo">Our love 💜</div>
+ </div>
+ <p>We'll add your actual photos here next!</p>
+</section>
+
+<section>
+ <h2>A Letter For You 💌</h2>
+ <div class="glass">
+  <p id="letter">
+   There's something I want you to know, Gauri...
+  </p>
+  <button onclick="openLetter()">Open My Love Letter 💗</button>
+  <p id="message" style="display:none">
+   You make ordinary days feel extraordinary.
+   Thank you for being part of my life.
+   I hope we create a million more memories together.
+   I love you, Gauri. ❤️
+   <br><br>Always yours,<br>Omkar
+  </p>
+ </div>
+</section>
+
+<section>
+ <h1>2027 ✨</h1>
+ <h2>A New Year, More Memories</h2>
+ <div class="glass">
+  <p>My promise to you:</p>
+  <h2>To keep loving you, laughing with you,
+  and choosing you every day. ❤️</h2>
+ </div>
+</section>
+
+<footer>
+ Made with all my love, by Omkar ❤️
+ <br>For Gauri.
+</footer>
+
+<script>
+const start = new Date("2026-05-02T10:00:00+12:00");
+
+function updateCounter() {
+ const diff = Math.max(0,Date.now()-start.getTime());
+ const days = Math.floor(diff/86400000);
+ const hours = Math.floor(diff/3600000)%24;
+ const mins = Math.floor(diff/60000)%60;
+ const secs = Math.floor(diff/1000)%60;
+
+ document.getElementById("counter").innerHTML =
+ days+" Days<br>"+hours+" Hours<br>"+
+ mins+" Minutes<br>"+secs+" Seconds";
+}
+updateCounter();
+setInterval(updateCounter,1000);
+
+function openLetter() {
+ document.getElementById("message").style.display="block";
+}
+
+setInterval(()=>{
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML=["💜","💕","✨","❤️"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(15+Math.random()*20)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+},700);
+</script>
+
+</body>
+</html>
+
